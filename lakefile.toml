@@ -1,0 +1,11 @@
+name = "leanhaunt"
+defaultTargets = ["leanhaunt"]
+
+[[require]]
+name = "aesop"
+git = "https://github.com/leanprover-community/aesop"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "leanhaunt"
+globs = ["leanhaunt.+"]

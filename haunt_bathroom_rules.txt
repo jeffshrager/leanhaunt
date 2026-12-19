@@ -1,0 +1,235 @@
+;;; Excerpts from HAUNT 4.6 (21 June 1982)
+;;; Copyright (C) 1979,1980,1981,1982 John E. Laird
+;;;
+;;; Only the productions that the Lean model in this repository translates, or
+;;; deliberately leaves out, quoted for comparison. From a listing recovered from
+;;; the HAUNT.EXE core image: left-hand sides are decompiled from the compiled
+;;; network, right-hand sides are verbatim. The original sources are at
+;;; https://github.com/PDP-10/its/tree/master/src/haunt
+;;;
+;;; Production 921 (initialization) is not quoted. From it we use one fact: it
+;;; asserts (IN SOAP BATHROOM), and nothing about a gem, the bathroom water, or
+;;; sitting.
+
+;;; ==== Translated in leanhaunt/bathroom.lean ====
+
+(SYSTEM ;; #73  [rank 15/20]
+ ((INPUT GET =N ! =*) & =A
+  (PLACE ! =V1)
+  (IN =N ! =V1) & =B
+  -->
+  (<DELETE> =A)
+  (<DELETE> =B)
+  (HOLDS =N)
+  (<WRITE> (<SENTENCE> HAVE-ATN) (<CAPTOSM> =N) .)))
+
+(SYSTEM ;; #80  [rank 15/20]
+ ((INPUT DROP =X) & =B
+  (PLACE ! =Y)
+  (HOLDS =X) & =A
+  -->
+  (<DELETE> =B)
+  (<DELETE> =A)
+  (IN =X ! =Y)))
+
+(SYSTEM ;; #1096  [rank 10/20]
+ ((PLACE BATHROOM) & =A
+  (GOING W) & =B
+  -->
+  (<DELETE> =A)
+  (<DELETE> =B)
+  (WASAT BATHROOM)
+  (PLACE BEDROOM)))
+
+(SYSTEM ;; #1106  [rank 10/25]
+ ((PLACE BATHROOM)
+  (INPUT MOUNT TOILET) & =A
+  -->
+  (<DELETE> =A)
+  (<WRITE> |Sitting on a toilet is lots of fun!!|)
+  (SITON TOILET)))
+
+(SYSTEM ;; #1107  [rank 10/30]
+ ((PLACE BATHROOM)
+  (INPUT SIT ON TOILET) & =A
+  -->
+  (<DELETE> =A)
+  (SITON TOILET)
+  (<WRITE> |Duly sat.|)))
+
+(SYSTEM ;; #1108  [rank 10/20]
+ ((PLACE BATHROOM)
+  (INPUT FLUSH ! =*) & =S
+  -->
+  (<DELETE> =S)
+  ODIE
+  (<WRITE> |When you flush the toilet it spins around, knocking you off your feet!|)
+  (<WRITE> |You crack your head on the bathtub and die!!!|)))
+
+(SYSTEM ;; #1110  [rank 15/30]
+ ((PLACE BATHROOM) & =A
+  (SITON TOILET)
+  (INPUT FLUSH ! =*) & =C
+  -->
+  (<DELETE> =A)
+  (<DELETE> =C)
+  (WASAT BATHROOM)
+  (PLACE BACKROOM)))
+
+(SYSTEM ;; #1113  [rank 10/20]
+ ((PLACE BATHROOM)
+  (INPUT (<ANY> ENTER MOUNT) BATHTUB) & =A
+  -->
+  (SITON BATHTUB)
+  (<DELETE> =A)
+  (<WRITE> |Ok.|)))
+
+(SYSTEM ;; #1114  [rank 10/30]
+ ((PLACE BATHROOM)
+  (INPUT SIT IN BATHTUB) & =A
+  -->
+  (SITON BATHRUB)
+  (<DELETE> =A)
+  (<WRITE> |Ok.|)))
+
+(SYSTEM ;; #1115  [rank 10/30]
+ ((PLACE BATHROOM)
+  (INPUT TURN ON WATER) & =A
+  -->
+  (<DELETE> =A)
+  WATER-ON))
+
+(SYSTEM ;; #1118  [rank 15/35]
+ ((PLACE BATHROOM)
+  WATER-ON & =A
+  (INPUT TURN OFF WATER) & =B
+  -->
+  (<DELETE> =A)
+  (<DELETE> =B)
+  (<WRITE> |The water is turned off.|)
+  (<WRITE> |All the water drains out.|)))
+
+(SYSTEM ;; #1126  [rank 25/40]
+ ((PLACE BATHROOM)
+  WASH & =B
+  (HOLDS SOAP) & =A
+  (SITON BATHTUB)
+  WATER-ON
+  -->
+  (<DELETE> =A)
+  (<DELETE> =B)
+  (<WRITE> |Luckily we don't worry about clothes in this adventure!|)
+  (<WRITE> |The water is nice and warm.  Too bad I don't have a rubber duckie!|)
+  (<WRITE> |Well let's use the soap to get clean.|)
+  (<WRITE> |There is so much dirt here it takes alot of soap.|)
+  (<WRITE> |As the soap wears away, we are left with a GEM!!!.|)
+  (HOLDS GEM)))
+
+(SYSTEM ;; #1128  [rank 15/25]
+ ((HOLDS SOAP)
+  (SITON BATHTUB)
+  WATER-ON
+  -->
+  (<WRITE> |As long as we're here, we might as well wash.|)
+  WASH))
+
+(SYSTEM ;; #1129  [rank 20/50]
+ ((PLACE BATHROOM)
+  (HOLDS SOAP) & =B
+  (INPUT DROP SOAP IN BATHTUB) & =A
+  WATER-ON
+  -->
+  (<DELETE> =A)
+  (<DELETE> =B)
+  (<WRITE> |The soap dissolves and a gem remains!|)
+  (IN GEM BATHROOM)))
+
+(SYSTEM ;; #1130  [rank 20/50]
+ ((HOLDS SOAP) & =B
+  (PLACE BATHROOM)
+  WATER-ON
+  (INPUT DROP SOAP IN WATER) & =A
+  -->
+  (<DELETE> =A)
+  (<WRITE> |The soap dissolves in the water!!|)
+  (IN GEM BATHROOM)
+  (<DELETE> =A)
+  (<DELETE> =B)))
+
+(SYSTEM ;; #1145  [rank 10/20]
+ ((PLACE BACKROOM) & =A
+  (INPUT FLUSH ! =*) & =B
+  -->
+  (<DELETE> =A)
+  (<DELETE> =B)
+  (WASAT BACKROOM)
+  (PLACE BATHROOM)
+  (<WRITE> |Around you go again.|)))
+
+;;; ==== Left out: the washing shortcuts (see README.md) ====
+
+(SYSTEM ;; #1121  [rank 10/25]
+ ((PLACE BATHROOM)
+  (INPUT TAKE BATH) & =A
+  -->
+  (<DELETE> =A)
+  WASH))
+
+(SYSTEM ;; #1122  [rank 10/20]
+ ((PLACE BATHROOM)
+  (INPUT WASH ! =*) & =B
+  -->
+  (<DELETE> =B)
+  WASH))
+
+(SYSTEM ;; #1123  [rank 15/20]
+ ((PLACE BATHROOM)
+  WASH
+  (<NOT> WATER-ON)
+  -->
+  (<WRITE> |Well, I must turn on the water.|)
+  WATER-ON))
+
+(SYSTEM ;; #1124  [rank 15/25]
+ ((PLACE BATHROOM)
+  WASH
+  (<NOT> (SITON BATHTUB))
+  -->
+  (<WRITE> |Let's get in the bathtub.|)
+  (SITON BATHTUB)))
+
+(SYSTEM ;; #1125  [rank 15/25]
+ ((PLACE BATHROOM)
+  WASH
+  (<NOT> (HOLDS SOAP))
+  -->
+  (<WRITE> |Hmmm... now where was that soap.|)
+  (INPUT GET SOAP)))
+
+(SYSTEM ;; #1127  [rank 5/5]
+ (WASH & =A
+  -->
+  (<DELETE> =A)
+  (<WRITE> |Ahh, can't wash without any soap and water.|)))
+
+(SYSTEM ;; #1132  [rank 10/20]
+ ((PLACE BATHROOM)
+  (INPUT LATHER ! =*) & =A
+  -->
+  (<DELETE> =A)
+  (INPUT WASH)))
+
+(SYSTEM ;; #1133  [rank 10/35]
+ ((PLACE BATHROOM)
+  (INPUT DROP SOAP IN WATER) & =A
+  -->
+  (<DELETE> =A)
+  (INPUT WASH)))
+
+(SYSTEM ;; #1134  [rank 10/35]
+ ((PLACE BATHROOM)
+  (INPUT DROP SOAP IN BATHTUB) & =A
+  -->
+  (<DELETE> =A)
+  (INPUT WASH)
+  (<WRITE> |Let's jump in after it and take a bath.|)))
