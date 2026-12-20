@@ -1,4 +1,4 @@
-# The Logic Theorist's Great-Great-Grandchild Takes a Bath
+# A Descendant of the Logic Theorist Takes a Bath
 
 *Jeff Shrager, written with Claude. December 2026.*
 
@@ -6,17 +6,19 @@ There is a gem hidden in a bar of soap, in the bathroom of a haunted mansion, in
 
 We didn't ask it to check a walkthrough. We gave it the rules of the bathroom and one sentence to prove: *from here, the gem can be won*. The only way to prove that is to find a way to win. Eighty-two seconds later it had climbed into the tub, turned on the water, picked up the soap, and handed us a mathematically certified bath.
 
-This is the story of why that's fun, and why it's a family reunion.
+This is the story of why that's fun, and why it closes a loop that began in 1956.
 
-## Grandpa was a theorem prover
+## An ancestor that proved theorems
 
 In 1956, Allen Newell, Cliff Shaw and Herbert Simon built the **Logic Theorist**, which is widely regarded as the first AI program. It proved theorems from Whitehead and Russell's *Principia Mathematica*, and its big idea wasn't logic. It was *search*. Start from the thing you want to prove. Ask what would be enough to prove it. Now you have smaller problems. Keep a list of them, try one, and if it goes nowhere, try another.
 
 Here is **Aesop**, a proof-search tactic for the Lean theorem prover, published in 2023: start from the thing you want to prove. Ask which rules would be enough to prove it. Now you have smaller goals. Keep a queue of them, try the most promising one, and if it goes nowhere, try another.
 
-Sixty-seven years, and you could swap the paragraphs. LT is essentially the great-great-grandparent of Lean, and of Aesop in particular. (What's new is far from trivial. Lean's small, suspicious kernel rechecks every proof, so however wild the search gets, it can't talk you into nonsense.)
+Sixty-seven years apart, and you could swap the paragraphs. LT is a direct ancestor of the way Lean does proof search, and of Aesop in particular. (What's new is far from trivial. Lean's small, suspicious kernel rechecks every proof, so however wild the search gets, it can't talk you into nonsense.)
 
-I have a soft spot for Grandpa, because I've been bringing him back to life. My [Executable Archaeology](https://github.com/jeffshrager/ExecutableArchaeology) projects take historical programs and get the *original code* running again, not a modern rewrite. The Logic Theorist in there is Einar Stefferud's 1963 version, in IPL-V, transcribed card by card from a RAND memorandum and run on a new IPL-V interpreter. It attempts the same 24 theorems as the 1963 printout and gets the same answer on every one. When you've watched LT grind through its subproblem list, looking at an Aesop trace feels like spotting a family nose.
+Newell, Shaw and Simon soon saw that nothing in this was specific to logic. Their next program, the **General Problem Solver** (GPS, 1957-59), generalized LT. Describe any problem as a state, a goal and some operators that change states, and the same kind of search will work on it, steered by *means-ends analysis*: what's the difference between where I am and where I want to be, and which operator reduces it? GPS did the Tower of Hanoi and missionaries and cannibals. A haunted bathroom is exactly a GPS problem: states, a goal, operators. In effect, this project hands a GPS-style problem back to an LT-style theorem prover.
+
+I have a soft spot for LT, because I've been bringing it back to life. My [Executable Archaeology](https://github.com/jeffshrager/ExecutableArchaeology) projects take historical programs and get the *original code* running again, not a modern rewrite. The Logic Theorist in there is Einar Stefferud's 1963 version, in IPL-V, transcribed card by card from a RAND memorandum and run on a new IPL-V interpreter. It attempts the same 24 theorems as the 1963 printout and gets the same answer on every one. When you've watched LT grind through its subproblem list, an Aesop trace looks very familiar.
 
 ## Meanwhile, down the hall, a haunted house
 
@@ -24,7 +26,7 @@ Newell and Simon went on to argue that thinking itself looks like a **production
 
 One of Newell's graduate students at Carnegie Mellon, **John Laird**, did the obvious thing with this profound theory of mind. He wrote a haunted house in it. **HAUNT** is a text adventure made of about 1,500 rules in OPS4, and [Laird describes it](https://laird.engin.umich.edu/haunt) as the first rule-based system to pass a thousand. Laird then went on, with Newell and Paul Rosenbloom, to build Soar, a cognitive architecture that is still going.
 
-So there are two branches of the same family. One became theorem provers. The other became production systems, one of which has a toilet that spins you into a secret room. We introduced them.
+So the line splits. One branch leads to theorem provers like Lean. The other leads to production systems, one of which has a toilet that spins you into a secret room. This project puts the two back together.
 
 ## The trick: a puzzle is a theorem
 
@@ -81,7 +83,7 @@ When we let Aesop do one more harmless bit of tidying (unfolding the definition 
 
 No bath. It just dissolved the soap and fished out the gem. Both are real solutions to Laird's puzzle.
 
-## Grandpa knew something
+## The ancestor knew something
 
 Now the humbling part. Here is how hard that was:
 
@@ -96,7 +98,7 @@ Now the humbling part. Here is how hard that was:
 
 There are only 94 situations, and Aesop worked through 2,364. It was visiting the same places again and again: water on, water off, water on, water off. It explored *sit on toilet* and *mount toilet* as if they were separate adventures. It has no idea it has been here before.
 
-The Logic Theorist did! The 1963 version has a routine called M42, the **newness test**, which checks each new subproblem against all the earlier ones and throws out the repeats. Grandpa, with far less memory than your doorbell, knew better than to walk into the same room twice.
+The Logic Theorist did! The 1963 version has a routine called M42, the **newness test**, which checks each new subproblem against all the earlier ones and throws out the repeats. With far less memory than a modern doorbell, LT knew better than to walk into the same room twice.
 
 In fairness, this is a strange job for Aesop. It's built for the many small, obvious steps in real mathematical proofs, not for wandering around haunted houses. An ordinary breadth-first search solves this puzzle in an eyeblink, and we ran one to get the numbers above. But speed wasn't the question. The question was whether a general-purpose proof engine, which has never heard of soap, could discover a plan in a world somebody else programmed. It can.
 
@@ -108,11 +110,13 @@ It's easy to cheat at this without noticing, so here are the books:
 - **Told, sort of:** the fused form of the rules. That's search knowledge, general rather than specific to this puzzle, but it made the difference between failure and success, so it counts.
 - **Not told:** any order of actions, any intermediate goal, any hint that soap matters, any preference for one rule over another.
 
+As a sanity check, we took away rule #73, so nothing can be picked up and the gem is out of reach. Aesop failed, as it should: after three minutes it stopped with no proof.
+
 And some caveats. The rules were translated by hand, not run on a real OPS4. We made it one room, with one seat at a time. "The soap has a gem in it" is a fact you can read in the rules, so Aesop is solving the puzzle the way somebody would who had read the source code. (We've all done it.)
 
 ## Where this goes
 
-The whole house is out there: 1,500 rules, an octopus, Dracula, a bathysphere. At this branching factor, plain Aesop wouldn't get far past the bathroom door. What it would need is what LT had in 1963: a memory of where it has already been, and some sense of which problems look worth working on. Put differently, the next step in modern proof search, for this kind of problem, may be to ask Grandpa.
+The whole house is out there: 1,500 rules, an octopus, Dracula, a bathysphere. At this branching factor, plain Aesop wouldn't get far past the bathroom door. What it would need is what LT and GPS already had: a memory of where it has already been, and a sense of which problems look worth working on, which is what GPS's differences were for. For this kind of problem, then, the next step in modern proof search may be something we already did in 1959.
 
 ---
 
@@ -229,10 +233,10 @@ enter bathtub  turn on water  get soap              (bath happens) ← Aesop
 | One fused rule per step, usual limits | Failed |
 | Same, up to 5,000 rule applications | Failed in about 10 s |
 | **Same, up to 100,000 rule applications** | **Found the bath, 82 s** |
-| Same, also unfolding `the_start` | Found the dissolving-soap route, 106 s |
+| Same, also unfolding `the_start` | Found the dissolving-soap route, about 2 min (106 s and 114 s in two runs) |
+| Negative control: rule #73 removed, so winning is impossible | Failed, correctly: no proof. It stopped at Lean's recursion limit after 3 min 17 s |
+| `solve_by_elim` (depth first) at depths 6, 10 and 14 | No answer within the 4-minute limit; stopped |
 | Exhaustive search, for comparison | All ten shortest routes, under 2 s |
-
-*Still running as of this commit: the negative control (no rule #73, so winning is impossible) and `solve_by_elim`. Results to be added.*
 
 ## F. Try it
 
@@ -247,6 +251,7 @@ The last file takes about a minute and a half, because the search really runs. T
 ## Further reading
 
 - A. Newell, J. C. Shaw and H. A. Simon built the Logic Theorist in 1955-56. The version that runs today is E. Stefferud, *The Logic Theory Machine: A Model Heuristic Program*, RAND RM-3731, 1963.
+- A. Newell, J. C. Shaw and H. A. Simon, "Report on a general problem-solving program," *Proceedings of the International Conference on Information Processing*, UNESCO, Paris, 1959 (GPS).
 - J. Shrager, [*Executable Archaeology: Reanimating the Logic Theorist*](https://arxiv.org/abs/2611.19167).
 - J. Laird, [HAUNT](https://laird.engin.umich.edu/haunt). The [original source](https://github.com/PDP-10/its/tree/master/src/haunt) is in the PDP-10/its repository.
 - J. Limperg and A. H. From, [*Aesop: White-Box Best-First Proof Search for Lean*](https://doi.org/10.1145/3573105.3575671), CPP 2023.

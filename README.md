@@ -48,10 +48,10 @@ lake env lean experiments/all_short_routes.lean    # any of the experiments
 | One fused rule per step, usual limits | Failed |
 | Same, up to 5,000 rule applications | Failed in about 10 s |
 | **Same, up to 100,000 rule applications** | **Found the bath, 82 s** |
-| Same, also unfolding `the_start` | Found the dissolving-soap route, 106 s |
+| Same, also unfolding `the_start` | Found the dissolving-soap route, about 2 min (106 s and 114 s in two runs) |
+| Negative control: rule #73 removed, so winning is impossible | Failed, correctly: no proof. It stopped at Lean's recursion limit after 3 min 17 s |
+| `solve_by_elim` (depth first) at depths 6, 10 and 14 | No answer within the 4-minute limit; stopped |
 | Exhaustive search, for comparison | All ten shortest routes, under 2 s |
-
-*Still running as of this commit: the negative control (no rule #73, so winning is impossible) and `solve_by_elim`. Results to be added.*
 
 ## From HAUNT to Lean
 
