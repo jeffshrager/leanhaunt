@@ -2,37 +2,37 @@
 
 *Jeff Shrager, written with Claude. December 2026.*
 
-There is a gem hidden in a bar of soap, in the bathroom of a haunted mansion, in a computer game from around 1979. We asked a theorem prover to find it.
+In the bathroom of the haunted mansion in John Laird's 1979 adventure game HAUNT, a gem is hidden inside a bar of soap. We asked a theorem prover to get it out.
 
-We didn't ask it to check a walkthrough. We gave it the rules of the bathroom and one sentence to prove: *from here, the gem can be won*. The only way to prove that is to find a way to win. Eighty-two seconds later it had climbed into the tub, turned on the water, picked up the soap, and handed us a mathematically certified bath.
+We did not ask it to check a walkthrough. We gave it the rules of the bathroom and one statement to prove: *from the starting position, the gem can be won*. The only way to prove that is to construct a way to win. After 82 seconds of search, Lean's Aesop tactic returned a proof, and the proof was a plan: get into the tub, turn on the water, pick up the soap.
 
-This is the story of why that's fun, and why it closes a loop that began in 1956.
+The experiment is small, but it closes a loop that opened in 1956.
 
-## An ancestor that proved theorems
+## The ancestor that proved theorems
 
-In 1956, Allen Newell, Cliff Shaw and Herbert Simon built the **Logic Theorist**, which is widely regarded as the first AI program. It proved theorems from Whitehead and Russell's *Principia Mathematica*, and its big idea wasn't logic. It was *search*. Start from the thing you want to prove. Ask what would be enough to prove it. Now you have smaller problems. Keep a list of them, try one, and if it goes nowhere, try another.
+In 1956, Allen Newell, Cliff Shaw and Herbert Simon built the **Logic Theorist** (LT), widely regarded as the first AI program. It proved theorems from Whitehead and Russell's *Principia Mathematica*. Its central idea was not logic but *heuristic search*: start from the statement to be proved, ask what would suffice to prove it, record the resulting subproblems, and work through them, abandoning those that lead nowhere.
 
-Here is **Aesop**, a proof-search tactic for the Lean theorem prover, published in 2023: start from the thing you want to prove. Ask which rules would be enough to prove it. Now you have smaller goals. Keep a queue of them, try the most promising one, and if it goes nowhere, try another.
+Aesop, a proof-search tactic for the Lean theorem prover published in 2023, does this: start from the goal, find the rules whose conclusions match it, record the resulting subgoals, and work through them best first, backtracking from those that fail.
 
-Sixty-seven years apart, and you could swap the paragraphs. LT is a direct ancestor of the way Lean does proof search, and of Aesop in particular. (What's new is far from trivial. Lean's small, suspicious kernel rechecks every proof, so however wild the search gets, it can't talk you into nonsense.)
+The two descriptions are nearly interchangeable. Modern interactive theorem proving, and Aesop in particular, is a direct descendant of LT. What has changed matters, though. Lean's small, trusted kernel rechecks every proof, so no amount of search heuristics can produce an unsound result.
 
-Newell, Shaw and Simon soon saw that nothing in this was specific to logic. Their next program, the **General Problem Solver** (GPS, 1957-59), generalized LT. Describe any problem as a state, a goal and some operators that change states, and the same kind of search will work on it, steered by *means-ends analysis*: what's the difference between where I am and where I want to be, and which operator reduces it? GPS did the Tower of Hanoi and missionaries and cannibals. A haunted bathroom is exactly a GPS problem: states, a goal, operators. In effect, this project hands a GPS-style problem back to an LT-style theorem prover.
+Newell, Shaw and Simon soon saw that nothing in LT's method was specific to logic. Their next program, the **General Problem Solver** (GPS, 1957-59), generalized it. Any problem stated as a set of states, a goal and operators that transform states could be attacked by the same search, guided by *means-ends analysis*: find the difference between the current state and the goal, and apply an operator that reduces it. GPS solved the Tower of Hanoi and missionaries and cannibals. HAUNT's bathroom is a GPS problem in exactly this sense. This project takes a GPS-style problem and gives it to an LT-style theorem prover.
 
-I have a soft spot for LT, because I've been bringing it back to life. My [Executable Archaeology](https://github.com/jeffshrager/ExecutableArchaeology) projects take historical programs and get the *original code* running again, not a modern rewrite. The Logic Theorist in there is Einar Stefferud's 1963 version, in IPL-V, transcribed card by card from a RAND memorandum and run on a new IPL-V interpreter. It attempts the same 24 theorems as the 1963 printout and gets the same answer on every one. When you've watched LT grind through its subproblem list, an Aesop trace looks very familiar.
+I have spent the last while bringing LT back to life. My [Executable Archaeology](https://github.com/jeffshrager/ExecutableArchaeology) projects recover historical programs and run the *original code*, rather than modern reimplementations. The Logic Theorist there is Einar Stefferud's 1963 IPL-V version, transcribed card by card from a RAND memorandum and run on a new IPL-V interpreter. It attempts the same 24 theorems as the 1963 printout and gets the same answer on every one. After reading LT's subproblem traces, an Aesop trace is very familiar.
 
-## Meanwhile, down the hall, a haunted house
+## The other branch: production systems
 
-Newell and Simon went on to argue that thinking itself looks like a **production system**: a big pile of *if this, then that* rules, all watching a shared memory and firing when they match.
+Newell and Simon also argued that human cognition could be modelled as a **production system**: a large set of condition-action rules that watch a shared working memory and fire when their conditions match.
 
-One of Newell's graduate students at Carnegie Mellon, **John Laird**, did the obvious thing with this profound theory of mind. He wrote a haunted house in it. **HAUNT** is a text adventure made of about 1,500 rules in OPS4, and [Laird describes it](https://laird.engin.umich.edu/haunt) as the first rule-based system to pass a thousand. Laird then went on, with Newell and Paul Rosenbloom, to build Soar, a cognitive architecture that is still going.
+John Laird, then a graduate student working with Newell at Carnegie Mellon, used this architecture to write a game. **HAUNT** is a text adventure of about 1,500 rules in OPS4, and [Laird describes it](https://laird.engin.umich.edu/haunt) as the first rule-based system with more than a thousand rules. Laird went on, with Newell and Paul Rosenbloom, to build Soar, a cognitive architecture still in use.
 
-So the line splits. One branch leads to theorem provers like Lean. The other leads to production systems, one of which has a toilet that spins you into a secret room. This project puts the two back together.
+So one line of descent leads to theorem provers like Lean, and the other to production systems, including one whose toilet rotates the player into a hidden room. This project joins the two.
 
-## The trick: a puzzle is a theorem
+## A puzzle as a theorem
 
-LT treated proving a theorem as finding your way through a space of possibilities. We ran that backwards. To find your way through a space of possibilities, prove a theorem.
+LT treated proving a theorem as finding a path through a space of possibilities. Here we go the other way: to find a path through a space of possibilities, prove a theorem.
 
-Take each HAUNT rule and write it as a rule of inference. Here's the one for picking things up, production #73, in Lean:
+Each HAUNT rule becomes a rule of inference. This is production #73, for picking things up, restricted to the soap:
 
 ```lean
 | rule_73_get_soap
@@ -42,7 +42,7 @@ Take each HAUNT rule and write it as a rule of inference. Here's the one for pic
     : one_step now .get_soap { now with soap := .in_hand }
 ```
 
-If it's your turn, and the soap is here, then *get soap* is a legal step to a world where you're holding it. Do that for every rule, then state the theorem:
+If it is the player's turn and the soap is here, then *get soap* is a legal step to a situation in which the player holds it. With every rule written this way, the goal is:
 
 ```lean
 theorem the_gem_can_be_won
@@ -51,76 +51,76 @@ theorem the_gem_can_be_won
     aesop
 ```
 
-(The real one has a few extra settings, which just say "take your time.")
+(The actual call also raises Aesop's search limits.)
 
-A proof of this theorem *is* a walkthrough. Each step in the proof is a move in the game, and the kernel won't accept an illegal one. We gave Aesop sixteen possible steps, including every silly one: go west and leave, flush while standing (fatal), sit on the toilet (twice, there are two ways), and `sit in bathtub`, which thanks to a real typo in the original program seats you in the `BATHRUB`, where nothing good will ever happen. All of them got exactly the same weight. Nobody told Aesop which ones were smart.
+A proof of this theorem is a walkthrough. Each step of the proof is a move in the game, and the kernel will not accept an illegal one. Aesop was given sixteen possible steps, including all the unproductive ones: going west (which leaves the room), flushing while standing (fatal), two ways of sitting on the toilet, and `sit in bathtub`, which, because of a typo in the original program, seats the player in the `BATHRUB`, from which no bath can follow. Every rule had the same weight. Aesop was given no indication of which steps were useful.
 
-## We had to ban washing
+## Removing the shortcut
 
-Our first discovery wasn't made by Aesop. If you read the original rules, you find that typing `WASH` wins immediately. The program fetches the soap for you, turns on the water, puts you in the tub, and gives you the gem. HAUNT is very accommodating. It's lovely game design and a terrible search problem, so we took out the wash-type shortcuts and left the pieces. You want a bath? Assemble one.
+The first finding came from reading the rules, not from Aesop. In the original program, typing `WASH` wins at once: the rules fetch the soap, turn on the water, put the player in the tub and produce the gem. That is good game design and a poor search problem, so we removed the washing shortcuts and kept the separate actions. To get the gem, the prover has to assemble the bath itself.
 
-## First try: lost in an imaginary bathroom
+## First attempt: searching from nowhere
 
-The first attempt failed, instructively. We gave Aesop the rules in the most natural form: "the gem can be won from here if some step leads to *somewhere*, and the gem can be won from *there*."
+The first attempt failed. We gave Aesop the rules in their most natural form: the gem can be won from here if some step leads *somewhere*, and the gem can be won from *there*.
 
-That's two goals, and Aesop is free to start on the second one. So it did. It set off to win the gem from *somewhere*, with no idea where somewhere was. It was planning an elaborate bath in a bathroom that nobody was standing in.
+That produces two subgoals, and Aesop is free to work on the second first. It did, trying to win the gem from a situation it had not yet determined. In effect it was planning a bath in a bathroom nobody was in.
 
-The fix was to fuse the two halves, so that each step says exactly where you land. A little program does this mechanically to every rule, good and bad alike. It's a change in how the question is put, not a hint about the answer. It's also the kind of thing Newell and Simon cared about a great deal: the same problem, represented differently, can go from hopeless to easy.
+The fix was to fuse each rule with the reachability step, so that every rule says exactly where it leads. A short metaprogram does this to every rule, useful or not. It changes how the problem is posed, not what the answer is. It is also the kind of effect Newell and Simon emphasized: a change of representation can turn an intractable problem into an easy one.
 
-## Second try: splash
+## Second attempt: success
 
 ```
 [enter_bathtub, turn_on_water, get_soap, the_bath_happens]
 ```
 
-We didn't type that. It was read by machine out of the finished proof, then replayed through a separate, executable version of the bathroom, which ended with the gem in hand. The last step isn't a command at all. Once you're in the tub with the water running and soap in your hand, HAUNT says "As long as we're here, we might as well wash," and does it for you.
+This route was extracted automatically from the finished proof term, and then replayed through a separate executable model of the bathroom, which ends with the gem in hand. The last step is not a player command. Once the player is in the tub, with the water running and the soap in hand, HAUNT's production #1128 fires ("As long as we're here, we might as well wash"), followed by #1126, which yields the gem.
 
-When we let Aesop do one more harmless bit of tidying (unfolding the definition of the starting position), it found a completely different way to win:
+When Aesop was also allowed to unfold the definition of the starting position, a generic normalization, it found a different solution:
 
 ```
 [get_soap, turn_on_water, drop_soap_in_water, get_gem]
 ```
 
-No bath. It just dissolved the soap and fished out the gem. Both are real solutions to Laird's puzzle.
+This one has no bath: the soap dissolves in the water and the gem is left on the floor. Both are legitimate solutions to Laird's puzzle.
 
-## The ancestor knew something
+## What LT knew that Aesop doesn't
 
-Now the humbling part. Here is how hard that was:
+The search was far from efficient:
 
 | | |
 |---|---|
-| Different situations you can possibly get into | **94** |
-| Legal four-step sequences | 2,018 |
-| ...that win | 10 |
-| Positions Aesop worked all the way through | **2,364** |
-| Rules it applied on the way | about 42,000 |
+| Distinct reachable situations | **94** |
+| Legal four-step command sequences | 2,018 |
+| ...of which win | 10 |
+| Goals Aesop fully expanded | **2,364** |
+| Rule applications | about 42,000 |
 | Time | 82 seconds |
 
-There are only 94 situations, and Aesop worked through 2,364. It was visiting the same places again and again: water on, water off, water on, water off. It explored *sit on toilet* and *mount toilet* as if they were separate adventures. It has no idea it has been here before.
+There are only 94 distinct situations, but Aesop expanded 2,364 goals. It revisits the same states repeatedly, turning the water on and off and treating *sit on toilet* and *mount toilet* as unrelated branches, because it has no record of what it has already seen.
 
-The Logic Theorist did! The 1963 version has a routine called M42, the **newness test**, which checks each new subproblem against all the earlier ones and throws out the repeats. With far less memory than a modern doorbell, LT knew better than to walk into the same room twice.
+LT had one. The 1963 version includes a routine, M42, the **newness test**, which compares each new subproblem with those already generated and discards duplicates. In a machine with a few thousand words of memory, LT already avoided this redundancy.
 
-In fairness, this is a strange job for Aesop. It's built for the many small, obvious steps in real mathematical proofs, not for wandering around haunted houses. An ordinary breadth-first search solves this puzzle in an eyeblink, and we ran one to get the numbers above. But speed wasn't the question. The question was whether a general-purpose proof engine, which has never heard of soap, could discover a plan in a world somebody else programmed. It can.
+To be fair to Aesop, this is not its intended use. It is designed for the many small, routine steps in mathematical proofs, not for planning in a state space. A plain breadth-first search solves this puzzle almost instantly; we ran one to produce the numbers above. Speed was not the point. The question was whether a general-purpose proof engine, with no knowledge of soap, could discover a plan in a world defined by someone else's program. It can.
 
-## What was it told, and what wasn't it?
+## What the prover was and wasn't told
 
-It's easy to cheat at this without noticing, so here are the books:
+It is easy to leak the answer into a setup like this, so here is the accounting:
 
-- **Told:** the rules of the room, the starting position, the goal, and permission to search for a long time.
-- **Told, sort of:** the fused form of the rules. That's search knowledge, general rather than specific to this puzzle, but it made the difference between failure and success, so it counts.
-- **Not told:** any order of actions, any intermediate goal, any hint that soap matters, any preference for one rule over another.
+- **Given:** the rules of the room, the starting position, the goal, and generous search limits.
+- **Given, as search knowledge:** the fused form of the rules. It is general rather than specific to this puzzle, but it made the difference between failure and success, so it counts.
+- **Not given:** any ordering of actions, any intermediate goals, any indication that the soap matters, or any preference among rules.
 
-As a sanity check, we took away rule #73, so nothing can be picked up and the gem is out of reach. Aesop failed, as it should: after three minutes it stopped with no proof.
+As a negative control, we removed rule #73, so that nothing can be picked up and the gem is unreachable. Aesop failed, as it should: after three minutes it stopped without a proof.
 
-And some caveats. The rules were translated by hand, not run on a real OPS4. We made it one room, with one seat at a time. "The soap has a gem in it" is a fact you can read in the rules, so Aesop is solving the puzzle the way somebody would who had read the source code. (We've all done it.)
+Caveats: the rules were translated by hand rather than executed by an OPS4 interpreter; the model covers one room and allows one seat at a time; and because the gem's location is visible in the rules, Aesop solves the puzzle the way someone who had read the source code would.
 
 ## Where this goes
 
-The whole house is out there: 1,500 rules, an octopus, Dracula, a bathysphere. At this branching factor, plain Aesop wouldn't get far past the bathroom door. What it would need is what LT and GPS already had: a memory of where it has already been, and a sense of which problems look worth working on, which is what GPS's differences were for. For this kind of problem, then, the next step in modern proof search may be something we already did in 1959.
+The rest of the house is out there: 1,500 rules, an octopus, Dracula, a bathysphere. At this branching factor, plain Aesop would not get much further than the bathroom door. What it would need is what LT and GPS already had: a memory of the states it has visited, and a measure of which subproblems are worth pursuing, which is what GPS's differences supplied. For this kind of problem, the next improvement to modern proof search may be an idea from 1959.
 
 ---
 
-# Appendix: the gory details
+# Appendix: details
 
 ## A. One rule, three ways
 
@@ -139,7 +139,7 @@ Production #1130, as it appears in the recovered HAUNT 4.6 listing (© John E. L
  (<DELETE> =B))
 ```
 
-Above the arrow is what must be in memory. Below it is what to do: forget the command, forget the soap, remember a gem. (It deletes the command twice. Belt and suspenders.)
+Above the arrow is what must be in memory. Below it is what to do: forget the command, forget the soap, remember a gem. (The original deletes the command twice; the second deletion is harmless.)
 
 In Lean, as a legal step:
 
@@ -164,7 +164,7 @@ win_by_rule_1130_drop_soap_in_water :
   the_gem_can_be_won_from now
 ```
 
-Read the last one upside down, the way Aesop does. *Want to win from now? It would be enough to be holding the soap with the water on, and to be able to win from the world where the soap is gone and there's a gem on the floor.* That's LT's "detachment" method: match what you want against the right side of an implication, and the left side becomes your new problem.
+Aesop reads it backwards, from the conclusion: *to win from the current situation, it suffices to hold the soap with the water on, and to be able to win from the situation in which the soap is gone and the gem is on the floor.* This is LT's detachment method: match the goal against the right side of an implication, and the left side becomes the new subproblem.
 
 ## B. Walking through the winning proof
 
@@ -186,11 +186,11 @@ win_by_rule_1113_enter_bathtub …
         (the_gem_can_be_won_from.already_won …))))
 ```
 
-Five nested rule names. It's a walkthrough with parentheses.
+Five nested rule names: the walkthrough, written as a proof term.
 
 ## C. A rule you can't skip
 
-In HAUNT, the moment you're in the tub with soap and water, the bath happens. You don't get to type `TURN OFF WATER` first. If we let Aesop ignore that, it would be playing a different game. So every player command needs this to be your turn:
+In HAUNT, the moment you're in the tub with soap and water, the bath happens. You don't get to type `TURN OFF WATER` first. If Aesop could ignore that, it would be solving a different puzzle. So every player command needs this to be your turn:
 
 ```lean
 def ready_in_the_bathroom (now : situation) : Bool :=
