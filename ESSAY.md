@@ -40,6 +40,8 @@ One line of descent thus leads to theorem provers like Lean, and the other to la
 
 LT treated proving a theorem as finding a path through a space of possibilities. Here we go the other way: to find a path through a space of possibilities, prove a theorem.
 
+This reversal is not new either. In 1969 Cordell Green's QA3 program generated robot plans by proving, in the situation calculus, that a goal state exists, and then reading the actions out of the constructive proof. That is essentially what we do here. The best-known use of the idea is Terry Winograd's SHRDLU (1968-70), which carried out commands in its blocks world through Micro-Planner, the subset of Carl Hewitt's PLANNER implemented by Gerald Sussman, Winograd and Eugene Charniak. In PLANNER, a goal such as putting one block on another is achieved by "consequent theorems": procedures that match the goal, set up subgoals, and backtrack automatically when one fails. Each of our HAUNT rules plays the role of a consequent theorem, and Aesop's backward search plays the role of Micro-Planner's goal-directed search. What Lean adds is a kernel that checks every step of the resulting plan, and a proof term from which the plan can be extracted mechanically.
+
 Each HAUNT rule becomes a rule of inference. This is production #73, for picking things up, restricted to the soap:
 
 ```lean
@@ -260,6 +262,9 @@ The last file takes about a minute and a half, because the search really runs. T
 
 - A. Newell, J. C. Shaw and H. A. Simon built the Logic Theorist in 1955-56. The version that runs today is E. Stefferud, *The Logic Theory Machine: A Model Heuristic Program*, RAND RM-3731, 1963.
 - A. Newell, J. C. Shaw and H. A. Simon, "Report on a general problem-solving program," *Proceedings of the International Conference on Information Processing*, UNESCO, Paris, 1959 (GPS).
+- C. Green, "Application of theorem proving to problem solving," *Proceedings of IJCAI-69*, 1969.
+- C. Hewitt, "PLANNER: A language for proving theorems in robots," *Proceedings of IJCAI-69*, 1969.
+- T. Winograd, *Understanding Natural Language*, Academic Press, 1972 (SHRDLU).
 - J. Shrager, [*Executable Archaeology: Reanimating the Logic Theorist*](https://arxiv.org/abs/2611.19167).
 - J. Laird, [HAUNT](https://laird.engin.umich.edu/haunt). The [original source](https://github.com/PDP-10/its/tree/master/src/haunt) is in the PDP-10/its repository.
 - J. Limperg and A. H. From, [*Aesop: White-Box Best-First Proof Search for Lean*](https://doi.org/10.1145/3573105.3575671), CPP 2023.
