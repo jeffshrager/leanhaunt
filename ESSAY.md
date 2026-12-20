@@ -2,9 +2,17 @@
 
 *Jeff Shrager, written with Claude. December 2026.*
 
-Can a general-purpose theorem prover *discover* a plan in a state space defined by someone else's program, rather than merely verify a plan it is given? We tested this on a small, concrete case. We hand-translated the rules for one room of HAUNT, John Laird's 1979 production-system adventure game, into Lean 4. We then asked Lean's best-first proof-search tactic, Aesop, to prove that the room's goal (obtaining a gem hidden in a bar of soap) is reachable from the starting state.
+This essay demonstrates how to use a general-purpose theorem prover as a planner: how to take a program's rules, pose "the goal can be reached" as a theorem, and let ordinary proof search find the plan. Our example is one room of HAUNT, John Laird's 1979 production-system adventure game, where the goal is to obtain a gem hidden in a bar of soap. The tools are Lean 4 and its best-first proof-search tactic, Aesop.
 
-A constructive proof of reachability is a plan. Given only the rules, the start and the goal, with every rule weighted equally and no hint about the solution, Aesop found a winning four-step route in 82 seconds. The route was extracted from the proof term and independently replayed. Aesop needed one generic change of representation to succeed. It was also inefficient: it expanded 2,364 goals in a space with only 94 distinct states, because it does not detect repeated states. The Logic Theorist did exactly that in 1963.
+The method has five steps:
+
+1. Translate each production into a rule of inference, which says when a step is legal and what situation it leads to.
+2. State reachability as an inductive predicate, so that Aesop's backward search from the goal walks forward from the start.
+3. Fuse each rule with the reachability step, mechanically, so that every rule names the situation it leads to.
+4. Run Aesop with every rule weighted equally and no hint about the solution.
+5. Read the plan out of the proof term, and replay it in a separate executable model.
+
+In this example, Aesop found a winning four-step route in 82 seconds. Step 3 was necessary: without it the search failed. Along the way we also found the method's main weakness. Aesop expanded 2,364 goals in a space of only 94 distinct states, because it does not detect states it has already seen. The Logic Theorist did detect them, in 1963.
 
 The experiment connects two lines of work that both descend from Newell, Shaw and Simon: heuristic theorem proving, which runs from the Logic Theorist to Lean, and production systems, which run from their models of cognition to Laird's HAUNT and Soar.
 
@@ -100,7 +108,7 @@ There are only 94 distinct situations, but Aesop expanded 2,364 goals. It revisi
 
 LT had one. The 1963 version includes a routine, M42, the **newness test**, which compares each new subproblem with those already generated and discards duplicates. In a machine with a few thousand words of memory, LT already avoided this redundancy.
 
-To be fair to Aesop, this is not its intended use. It is designed for the many small, routine steps in mathematical proofs, not for planning in a state space. A plain breadth-first search solves this puzzle almost instantly; we ran one to produce the numbers above. Speed was not the point. The question was whether a general-purpose proof engine, with no knowledge of soap, could discover a plan in a world defined by someone else's program. It can.
+To be fair to Aesop, this is not its intended use. It is designed for the many small, routine steps in mathematical proofs, not for planning in a state space. A plain breadth-first search solves this puzzle almost instantly; we ran one to produce the numbers above. Speed was not the point. The point is the method: a general-purpose proof engine with no knowledge of soap, given a program's rules in the right form, finds the plan itself.
 
 ## What the prover was and wasn't told
 

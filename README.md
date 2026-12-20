@@ -1,6 +1,6 @@
 # leanhaunt
 
-Can a general-purpose theorem prover *discover* a way through a program's state space, without being told the way? Here Aesop, Lean 4's best-first proof-search tactic, wins the gem in the bathroom of John Laird's HAUNT, an OPS4 adventure game from around 1979.
+A demonstration of how to use a theorem prover as a planner. The rules of one room of John Laird's HAUNT, an OPS4 adventure game from around 1979, are translated into Lean 4. Reaching the goal is stated as a theorem, and Aesop, Lean's best-first proof-search tactic, finds the plan by proving it.
 
 **For the story, read [ESSAY.md](ESSAY.md).** The original plan is in [haunt_bathroom_proof_search.md](haunt_bathroom_proof_search.md).
 
