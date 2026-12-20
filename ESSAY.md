@@ -1,12 +1,12 @@
-# A Descendant of the Logic Theorist Takes a Bath
+# Proof Search as Planning: Aesop Solves a Puzzle from Laird's HAUNT
 
 *Jeff Shrager, written with Claude. December 2026.*
 
-In the bathroom of the haunted mansion in John Laird's 1979 adventure game HAUNT, a gem is hidden inside a bar of soap. We asked a theorem prover to get it out.
+Can a general-purpose theorem prover *discover* a plan in a state space defined by someone else's program, rather than merely verify a plan it is given? We tested this on a small, concrete case. We hand-translated the rules for one room of HAUNT, John Laird's 1979 production-system adventure game, into Lean 4. We then asked Lean's best-first proof-search tactic, Aesop, to prove that the room's goal (obtaining a gem hidden in a bar of soap) is reachable from the starting state.
 
-We did not ask it to check a walkthrough. We gave it the rules of the bathroom and one statement to prove: *from the starting position, the gem can be won*. The only way to prove that is to construct a way to win. After 82 seconds of search, Lean's Aesop tactic returned a proof, and the proof was a plan: get into the tub, turn on the water, pick up the soap.
+A constructive proof of reachability is a plan. Given only the rules, the start and the goal, with every rule weighted equally and no hint about the solution, Aesop found a winning four-step route in 82 seconds. The route was extracted from the proof term and independently replayed. Aesop needed one generic change of representation to succeed. It was also inefficient: it expanded 2,364 goals in a space with only 94 distinct states, because it does not detect repeated states. The Logic Theorist did exactly that in 1963.
 
-The experiment is small, but it closes a loop that opened in 1956.
+The experiment connects two lines of work that both descend from Newell, Shaw and Simon: heuristic theorem proving, which runs from the Logic Theorist to Lean, and production systems, which run from their models of cognition to Laird's HAUNT and Soar.
 
 ## The ancestor that proved theorems
 
@@ -26,7 +26,7 @@ Newell and Simon also argued that human cognition could be modelled as a **produ
 
 John Laird, then a graduate student working with Newell at Carnegie Mellon, used this architecture to write a game. **HAUNT** is a text adventure of about 1,500 rules in OPS4, and [Laird describes it](https://laird.engin.umich.edu/haunt) as the first rule-based system with more than a thousand rules. Laird went on, with Newell and Paul Rosenbloom, to build Soar, a cognitive architecture still in use.
 
-So one line of descent leads to theorem provers like Lean, and the other to production systems, including one whose toilet rotates the player into a hidden room. This project joins the two.
+One line of descent thus leads to theorem provers like Lean, and the other to large production systems like HAUNT. This project brings them together.
 
 ## A puzzle as a theorem
 
@@ -57,17 +57,17 @@ A proof of this theorem is a walkthrough. Each step of the proof is a move in th
 
 ## Removing the shortcut
 
-The first finding came from reading the rules, not from Aesop. In the original program, typing `WASH` wins at once: the rules fetch the soap, turn on the water, put the player in the tub and produce the gem. That is good game design and a poor search problem, so we removed the washing shortcuts and kept the separate actions. To get the gem, the prover has to assemble the bath itself.
+The first finding came from reading the rules, not from Aesop. In the original program, typing `WASH` wins at once: the rules fetch the soap, turn on the water, put the player in the tub and produce the gem. That is good game design and a poor search problem, so we removed the washing shortcuts and kept the separate actions. Without them, the prover has to find the combination of separate actions itself.
 
 ## First attempt: searching from nowhere
 
 The first attempt failed. We gave Aesop the rules in their most natural form: the gem can be won from here if some step leads *somewhere*, and the gem can be won from *there*.
 
-That produces two subgoals, and Aesop is free to work on the second first. It did, trying to win the gem from a situation it had not yet determined. In effect it was planning a bath in a bathroom nobody was in.
+That produces two subgoals, and Aesop is free to work on the second first. It did, and tried to prove the goal for an unconstrained metavariable: a situation it had not yet determined. The search spread over situations that no legal step produces.
 
 The fix was to fuse each rule with the reachability step, so that every rule says exactly where it leads. A short metaprogram does this to every rule, useful or not. It changes how the problem is posed, not what the answer is. It is also the kind of effect Newell and Simon emphasized: a change of representation can turn an intractable problem into an easy one.
 
-## Second attempt: success
+## Second attempt: a solution
 
 ```
 [enter_bathtub, turn_on_water, get_soap, the_bath_happens]
@@ -83,7 +83,7 @@ When Aesop was also allowed to unfold the definition of the starting position, a
 
 This one has no bath: the soap dissolves in the water and the gem is left on the floor. Both are legitimate solutions to Laird's puzzle.
 
-## What LT knew that Aesop doesn't
+## Redundant search, and what LT did about it
 
 The search was far from efficient:
 
@@ -116,7 +116,7 @@ Caveats: the rules were translated by hand rather than executed by an OPS4 inter
 
 ## Where this goes
 
-The rest of the house is out there: 1,500 rules, an octopus, Dracula, a bathysphere. At this branching factor, plain Aesop would not get much further than the bathroom door. What it would need is what LT and GPS already had: a memory of the states it has visited, and a measure of which subproblems are worth pursuing, which is what GPS's differences supplied. For this kind of problem, the next improvement to modern proof search may be an idea from 1959.
+The full game has about 1,500 rules and dozens of rooms. At this rate of redundant expansion, unmodified Aesop would not scale far beyond a single room. What it would need is what LT and GPS already had: a memory of the states it has visited, and a measure of which subproblems are worth pursuing, which is what GPS's differences supplied. For this kind of problem, the next improvement to modern proof search may be an idea from 1959.
 
 ---
 
